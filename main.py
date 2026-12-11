@@ -1,19 +1,17 @@
 """Sauvage at Home: One DIY Recipe — make.fun bounty entry.
 
-Writes one line of text to /output/entry.txt (1000 characters max, UTF-8).
+Writes a single DIY perfume recipe to /output/entry.txt (UTF-8, max 1000 chars).
 """
 
 import os
 
-ENTRY = (
-    "Sauvage-inspired EDT, 10 ml at 20%: bergamot 12 drops, Sichuan pepper 4, lavender 8, star anise 2, ambroxan 3, vanilla absolute 3, in 8 ml perfumer's alcohol. Mix top notes first, add the heart, then the base; macerate 2 weeks in a dark bottle, shaking daily, then filter and dilute to 20%. Safety: patch-test on skin, keep away from flame, work ventilated, store cool and dark."
-)
+RECIPE = "DIY Sauvage-style EDT, 10 ml at 20%: 12 drops bergamot, 4 Sichuan pepper, 8 lavender, 2 star anise, 3 ambroxan, 3 vanilla absolute, topped up with 8 ml perfumer's alcohol. Blend the top notes, then the heart, then the base; rest 14 days in a dark bottle with a daily shake, filter through paper, then dilute to 20%. Safety first: patch-test on skin, no open flame, ventilate the room, keep cool and dark."
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as out:
+        out.write(RECIPE)
 
 
 if __name__ == "__main__":
